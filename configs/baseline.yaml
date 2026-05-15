@@ -1,0 +1,44 @@
+experiment:
+  name: "baseline_v1"
+  description: "Initial baseline RAG configuration for technical AI documentation evaluation"
+
+dataset:
+  path: "data/eval_dataset/eval_dataset.jsonl"
+  version: "v1"
+
+chunking:
+  strategy: "recursive"
+  chunk_size: 500
+  chunk_overlap: 100
+
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  provider: "local"
+
+retrieval:
+  method: "dense"
+  vector_store: "faiss"
+  top_k: 5
+
+reranking:
+  enabled: false
+  model_name: null
+
+generation:
+  llm_name: "llama3"
+  temperature: 0.0
+  max_context_chunks: 5
+  prompt_template: "baseline_prompt_v1"
+
+evaluation:
+  metrics:
+    - "context_precision"
+    - "context_recall"
+    - "answer_relevancy"
+    - "faithfulness"
+
+output:
+  run_dir: "runs/baseline"
+  save_predictions: true
+  save_retrieved_context: true
+  save_metrics: true

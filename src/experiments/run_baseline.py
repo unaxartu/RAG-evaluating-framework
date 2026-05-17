@@ -1,0 +1,1 @@
+# La idea seria cargar el dataset, cargar el corpus, construir o cargar el indice, iterar por cada pregunta, recuperar contexto, generar respuesta y guardar resultados en un archivo final.
